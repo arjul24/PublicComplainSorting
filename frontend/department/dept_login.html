@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Department Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #283c86, #45a247);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.login-card {
+  width: 380px;
+  background: #ffffff;
+  padding: 35px 30px;
+  border-radius: 14px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.login-card h2 {
+  margin-bottom: 25px;
+  color: #333;
+}
+
+select, input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+select:focus,
+input:focus {
+  outline: none;
+  border-color: #45a247;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #283c86, #45a247);
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+#msg {
+  margin-top: 15px;
+  font-weight: 600;
+}
+.success { color: green; }
+.error { color: red; }
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+  <h2>🏢 Department Login</h2>
+
+  <select id="department">
+    <option value="">Select Department</option>
+    <option value="Water">Water Authority</option>
+    <option value="Electricity">Electricity Department</option>
+    <option value="PWD">Public Works Department (PWD)</option>
+    <option value="Municipality">Municipality</option>
+    <option value="ERT">Emergency Rescue Team (ERT)</option>
+  </select>
+
+  <input type="email" id="email" placeholder="Email Address">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+function login() {
+  const department = document.getElementById("department").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("msg");
+
+  if (!department || !email || !password) {
+    msg.className = "error";
+    msg.innerText = "Please fill all fields";
+    return;
+  }
+
+  fetch("http://localhost:3000/department/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ department, email, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      msg.className = "success";
+      msg.innerText = "Login successful!";
+
+      // ✅ STORE SESSION DATA
+      localStorage.setItem("email", email);
+      localStorage.setItem("department", department);
+
+      // ✅ DYNAMIC REDIRECT
+      const dept = department.toLowerCase();
+      window.location.href =
+        `/frontend/department/${dept}/dashboard.html`;
+    } else {
+      msg.className = "error";
+      msg.innerText = data.message || "Invalid login";
+    }
+  })
+  .catch(() => {
+    msg.className = "error";
+    msg.innerText = "Server not reachable";
+  });
+}
+</script>
+
+</body>
+</html>

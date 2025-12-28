@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Department Login</title>
+</head>
+<body>
+
+<h2>Department Login</h2>
+
+<select id="department">
+  <option value="">Select Department</option>
+  <option value="PWD">PWD</option>
+  <option value="Water">Water</option>
+  <option value="Electricity">Electricity</option>
+  <option value="Municipality">Municipality</option>
+  <option value="Emergency Rescue">Emergency Rescue</option>
+</select>
+
+<br><br>
+
+<input type="email" id="email" placeholder="Email"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<script>
+function login() {
+  fetch("http://localhost:3000/department/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      department: document.getElementById("department").value,
+      email: document.getElementById("email").value,
+      password: document.getElementById("password").value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      document.getElementById("msg").innerText =
+        "Login successful: " + data.department.name;
+      // redirect later
+    } else {
+      document.getElementById("msg").innerText =
+        data.message;
+    }
+  });
+}
+</script>
+
+</body>
+</html>

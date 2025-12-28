@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Water Authority Dashboard</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  display: flex;
+  background: #f2f6fc;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0277bd, #26c6da);
+  color: white;
+  padding-top: 25px;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 35px;
+  font-size: 22px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 14px 25px;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* HEADER */
+.header {
+  background: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  border: 1px solid #0277bd;
+  background: white;
+  padding: 7px 14px;
+  color: #0277bd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.logout-btn:hover {
+  background: #0277bd;
+  color: white;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 22px;
+}
+
+.pending { background: #ff9800; }
+.progress { background: #03a9f4; }
+.resolved { background: #4caf50; }
+
+.card h3 {
+  font-size: 22px;
+}
+
+/* TABLE */
+.table-box {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+th {
+  background: #e3f2fd;
+}
+
+.empty {
+  text-align: center;
+  color: gray;
+  padding: 20px;
+}
+</style>
+
+<script>
+function logout() {
+  localStorage.clear();
+  window.location.href = "/frontend/department/dept_login.html";
+}
+</script>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>WATER AUTHORITY</h2>
+  <a href="#">🏠 Dashboard</a>
+  <a href="/frontend/department/water/view_complaints.html">🚰 Water & Drainage Complaints</a>
+  <a href="#">💬 User Feedback</a>
+  <a href="/frontend/department/water/change_password.html">🔑 Change Password</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Water Authority Dashboard</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+    <div class="card">
+      <div class="icon pending">⏳</div>
+      <div>
+        <p>Pending Complaints</p>
+        <h3>0</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon progress">🔧</div>
+      <div>
+        <p>In Progress</p>
+        <h3>0</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon resolved">✅</div>
+      <div>
+        <p>Resolved</p>
+        <h3>0</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-box">
+    <h3>Recent Water & Drainage Complaints</h3>
+
+    <table>
+      <tr>
+        <th>User</th>
+        <th>Issue Type</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+      <tr>
+        <td colspan="4" class="empty">No complaints available</td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>

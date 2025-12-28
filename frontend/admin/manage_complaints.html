@@ -1,0 +1,29 @@
+<h2>All Complaints</h2>
+<table border="1">
+<thead>
+<tr><th>User</th><th>Dept</th><th>Title</th><th>Image</th><th>Action</th></tr>
+</thead>
+<tbody id="t"></tbody>
+</table>
+
+<script>
+fetch("http://localhost:3000/admin/complaints")
+.then(r=>r.json())
+.then(d=>{
+  t.innerHTML = d.map(c=>`
+    <tr>
+      <td>${c.user_name}</td>
+      <td>${c.dept_name}</td>
+      <td>${c.title}</td>
+      <td><img src="http://localhost:3000/${c.image_path}" width="80"></td>
+      <td>
+        <button onclick="fake(${c.complaint_id})">Mark Fake</button>
+      </td>
+    </tr>`).join("");
+});
+
+function fake(id){
+  fetch("http://localhost:3000/admin/fake/"+id,{method:"POST"})
+  .then(()=>alert("Warning issued"));
+}
+</script>

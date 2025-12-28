@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login | Smart Complaint System</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #7b2ff7, #9f44d3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* CARD */
+.login-card {
+  background: #ffffff;
+  width: 360px;
+  padding: 35px 30px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+/* ICON */
+.login-icon {
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b2ff7, #9f44d3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.login-card h2 {
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* INPUT */
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #7b2ff7;
+}
+
+/* BUTTON */
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 22px;
+  background: linear-gradient(135deg, #7b2ff7, #9f44d3);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  opacity: 0.9;
+}
+
+/* MESSAGE */
+.message {
+  margin-top: 14px;
+  font-size: 13px;
+  display: none;
+}
+
+.error {
+  color: #e53935;
+}
+
+.success {
+  color: #2e7d32;
+}
+
+.footer-text {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #777;
+}
+</style>
+</head>
+
+<body onload="checkAlreadyLoggedIn()">
+
+<div class="login-card">
+  <div class="login-icon">👤</div>
+
+  <h2>Admin Login</h2>
+
+  <input type="email" id="email" placeholder="Admin Email">
+  <input type="password" id="password" placeholder="Password">
+
+  <div id="msg" class="message"></div>
+
+  <button onclick="login()">Login</button>
+
+  <div class="footer-text">
+    Smart Complaint Management System
+  </div>
+</div>
+
+<script>
+/* ✅ If admin already logged in, skip login page */
+function checkAlreadyLoggedIn() {
+  if (sessionStorage.getItem("isAdminLoggedIn") === "true") {
+    window.location.replace("admin/dashboard.html");
+  }
+}
+
+function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const msg = document.getElementById("msg");
+
+  msg.style.display = "none";
+  msg.className = "message";
+
+  if (!email || !password) {
+    msg.innerText = "Please enter both email and password.";
+    msg.classList.add("error");
+    msg.style.display = "block";
+    return;
+  }
+
+  fetch("http://localhost:3000/admin/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+
+      // ✅ SAVE LOGIN SESSION
+      sessionStorage.setItem("isAdminLoggedIn", "true");
+
+      msg.innerText = "Login successful. Redirecting...";
+      msg.classList.add("success");
+      msg.style.display = "block";
+
+      setTimeout(() => {
+        window.location.replace("admin/dashboard.html");
+      }, 800);
+
+    } else {
+      msg.innerText = data.message || "Invalid email or password.";
+      msg.classList.add("error");
+      msg.style.display = "block";
+    }
+  })
+  .catch(() => {
+    msg.innerText = "Server error. Please try again.";
+    msg.classList.add("error");
+    msg.style.display = "block";
+  });
+}
+</script>
+
+</body>
+</html>
